@@ -1,0 +1,101 @@
+SHADOW SHUTTER STUDIO — PROJECT ANALYSIS & RECOMMENDATIONS
+===========================================================
+Date: 2026-03-08
+Status: Template (do not modify core structure)
+
+=== STACK ===
+- React 18 + TypeScript
+- Vite (build tool)
+- Tailwind CSS v3
+- shadcn/ui (Radix UI components)
+- Zustand (cart state)
+- React Query (TanStack)
+- React Router DOM v6
+- Zod (form validation)
+- Sonner (toast notifications)
+- Bun (package manager / runtime)
+
+=== THEME ===
+- Dark background: hsl(220 20% 7%)
+- Primary accent: hsl(16 100% 55%) — orange
+- Fonts: Oswald (display/headings), Source Sans 3 (body)
+- Brand name: "Apex Sports Photography"
+
+=== COMPONENT MAP ===
+src/
+  pages/
+    Index.tsx          — Main page (Header + HeroSection + PhotoGallery + CartDrawer)
+    NotFound.tsx       — 404 fallback
+  components/
+    Header.tsx         — Fixed top nav, logo (Camera icon + "APEX SPORTS"), cart button w/ badge
+    HeroSection.tsx    — Full-width hero image (sports-1.jpg), tagline, large heading
+    PhotoGallery.tsx   — Masonry 3-column grid, hover overlay, lightbox trigger, add-to-cart
+    Lightbox.tsx       — Full-screen photo viewer with prev/next navigation
+    CartDrawer.tsx     — Slide-in right panel, item list, total, OrderForm
+    OrderForm.tsx      — Name + email fields (Zod validation), clears cart on submit
+    NavLink.tsx        — (utility nav link component, unused in main layout)
+  lib/
+    photoData.ts       — 8 hardcoded photos (id, src, title, category, price, aspectRatio)
+    cartStore.ts       — Zustand store: items, addItem, removeItem, clearCart, total()
+    utils.ts           — cn() helper (clsx + tailwind-merge)
+
+=== PHOTO DATA ===
+ID  Title            Category      Price   Aspect
+1   The Slam Dunk    Basketball    $49     portrait
+2   Perfect Strike   Soccer        $39     landscape
+3   Full Speed       Track & Field $39     landscape
+4   The Serve        Tennis        $49     portrait
+5   Rain Game        Football      $45     landscape
+6   Deep Dive        Swimming      $55     landscape
+7   Fight Night      Boxing        $49     portrait
+8   Mountain Stage   Cycling       $45     landscape
+
+Assets: src/assets/sports-1.jpg through sports-8.jpg
+
+=== CURRENT LIMITATIONS / FUTURE RECOMMENDATIONS ===
+
+1. GALLERY FILTERING
+   - No category filter tabs exist
+   - Recommendation: Add filter buttons (All / Basketball / Soccer / etc.) above the grid
+
+2. CART — QUANTITY CONTROLS
+   - Cart only supports add-once and remove; no quantity increment/decrement
+   - Recommendation: Add +/- buttons per item in CartDrawer, update cartStore quantity logic
+
+3. PRINT SIZE SELECTION
+   - OrderForm only collects name + email
+   - Recommendation: Add a print size selector (e.g. 8x10, 12x18, 24x36) per cart item
+     with price multipliers
+
+4. FOOTER
+   - Currently bare — just copyright text
+   - Recommendation: Add links (About, Contact, Instagram, Terms), studio address, social icons
+
+5. HERO SECTION
+   - Static single background image (sports-1.jpg)
+   - Recommendation: Auto-rotating slideshow or video background for more visual impact
+
+6. ROUTING / PAGES
+   - Single-page app with no additional routes
+   - Recommendation: Add /about, /contact, /gallery pages if expanding beyond template
+
+7. ORDER BACKEND
+   - OrderForm simulates order (toast only, no real submission)
+   - Recommendation: Wire up to an email service (Resend, SendGrid) or backend API
+
+8. SEO / META
+   - No meta tags, OG tags, or structured data
+   - Recommendation: Add react-helmet or Vite plugin for meta management
+
+9. ACCESSIBILITY
+   - Lightbox may lack keyboard trap / focus management
+   - Recommendation: Audit with axe-core, ensure ARIA labels on icon-only buttons
+
+10. PERFORMANCE
+    - All 8 images imported statically (bundled)
+    - Recommendation: Use a CDN or dynamic import for images at scale
+
+=== NOTES ===
+- This is a Lovable-generated template (lovable-tagger in devDependencies)
+- No tests written yet (vitest + testing-library configured but test/ folder likely empty)
+- NavLink.tsx component exists but is not wired into the main layout
