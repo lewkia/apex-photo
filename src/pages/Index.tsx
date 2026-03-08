@@ -1,12 +1,25 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import Header from "@/components/Header";
+import HeroSection from "@/components/HeroSection";
+import PhotoGallery from "@/components/PhotoGallery";
+import CartDrawer from "@/components/CartDrawer";
 
 const Index = () => {
+  const [cartOpen, setCartOpen] = useState(false);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Header onCartClick={() => setCartOpen(true)} />
+      <main className="pt-16">
+        <HeroSection />
+        <PhotoGallery />
+      </main>
+      <footer className="border-t border-border py-8 text-center">
+        <p className="text-sm text-muted-foreground">
+          © 2026 Apex Sports Photography. All rights reserved.
+        </p>
+      </footer>
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </div>
   );
 };
